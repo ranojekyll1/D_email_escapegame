@@ -1,98 +1,533 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Kinder-Fahrzeug-Basar Günzach – Offline-Artikelliste</title>
+<title>Escape-Game: Der verlorene Großauftrag – Daxer Logistik</title>
 <style>
-:root{--ink:#183450;--muted:#526778;--accent:#087f8c;--line:#dce5eb;--bg:#f1f5f7;--red:#a12828}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#183450;color:white;padding:22px 18px}.shell{max-width:780px;margin:auto}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;display:grid;place-items:center;background:#fff2;border:1px solid #fff4;border-radius:14px;font-size:26px;flex-shrink:0}header strong{display:block;font-size:19px}header small{color:#d8e6ef}main{padding:20px 14px 40px}h1{font-size:clamp(25px,5vw,33px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.7px}h2{font-size:19px;margin:0}p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}.eyebrow{font-size:12px;letter-spacing:1.3px;font-weight:800;color:var(--accent);text-transform:uppercase}.notice{background:#e5f2f1;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:17px 0}.notice p:last-child{margin:0}.card{background:white;border:1px solid var(--line);border-radius:16px;margin:14px 0;box-shadow:0 2px 6px #18345008;overflow:hidden}.head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.step{background:#e6f0f3;color:var(--ink);font-weight:800;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0}.body{padding:17px 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #bfcdd7;border-radius:9px;padding:11px 12px;min-height:48px;color:var(--ink);background:white;font-size:16px}input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #82c5ca;outline-offset:2px}[aria-invalid=true]{border:2px solid var(--red)!important}.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fbfcfd}.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.itemtop strong{font-size:16px}button,.btn{min-height:48px;border:1px solid #b9c9d4;background:white;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;touch-action:manipulation}.primary{background:var(--accent);border-color:var(--accent);color:white}.navy{background:var(--ink);border-color:var(--ink);color:white}.remove{color:var(--red);background:#fff5f5;border-color:#f0d7d7;font-size:13px;min-height:44px}.full{width:100%}button:disabled{opacity:.5;cursor:default}.summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0 4px}.summary strong{font-size:22px;font-variant-numeric:tabular-nums}.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;cursor:pointer;margin:10px 0 16px}.check input{width:23px;height:23px;flex-shrink:0;margin:0;accent-color:var(--accent)}.error{color:var(--red);font-weight:650;font-size:14px;margin-top:12px}.status{font-size:14px;margin-top:10px;color:var(--muted);overflow-wrap:anywhere}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.id{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere;display:block;margin:4px 0 10px}.recipient{overflow-wrap:anywhere}.privacy{font-size:13px;color:var(--muted);margin:18px 4px}.preview{min-height:220px;resize:vertical;font:14px/1.5 system-ui,sans-serif;white-space:pre-wrap}footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}.count{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}noscript{display:block;padding:18px;background:#fff0f0;color:var(--red)}@media(max-width:540px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.body{padding:14px}.head{padding:14px}.item{padding:12px}.actions{grid-template-columns:1fr}.brand strong{font-size:16px}}
+:root{
+  --night:#0b1d26; --night-2:#12303d; --petrol:#0f3d4c; --petrol-2:#15576b; --petrol-soft:#e6f0f2;
+  --orange:#e8891a; --orange-2:#f3a64a; --orange-soft:#fdf1e2;
+  --ink:#1d2730; --ink-2:#4a5866; --ink-3:#7b8894; --line:#dde3e8; --bg:#eef2f4;
+  --ok:#1f8a4c; --ok-soft:#e3f4ea; --bad:#c23b32; --bad-soft:#fbe6e4; --miss:#d98a00; --miss-soft:#fff3d6; --mark:#ffe680;
+  --radius:12px;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15.5px}
+button{font:inherit;cursor:pointer} input,select,textarea{font:inherit;color:inherit}
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:20;background:var(--night);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.logo{font-weight:800;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+.logo .dot{width:22px;height:22px;border-radius:5px;background:var(--orange);display:inline-grid;place-items:center;color:var(--night);font-size:13px}
+.logo small{font-weight:400;letter-spacing:0;opacity:.7;font-size:13px}
+.spacer{flex:1}
+.team{font-size:13px;opacity:.85;text-align:right;line-height:1.25}
+.clock{font-variant-numeric:tabular-nums;font-size:24px;font-weight:700;background:var(--night-2);border-radius:9px;padding:4px 14px;min-width:110px;text-align:center}
+.clock.warn{color:var(--orange-2)} .clock.over{color:#ff7b6e}
+.clock small{display:block;font-size:10.5px;font-weight:500;opacity:.7;letter-spacing:.05em;text-transform:uppercase}
+.code{display:flex;gap:5px}
+.code span{width:28px;height:34px;border-radius:6px;background:var(--night-2);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--orange-2);border:1px solid rgba(255,255,255,.12)}
+/* Inhalt */
+.wrap{max-width:1060px;margin:0 auto;padding:26px 22px 70px}
+.hero{background:linear-gradient(135deg,var(--night) 0%,var(--petrol) 100%);color:#fff;border-radius:16px;padding:26px 30px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 8px;font-size:28px}
+.hero p{margin:6px 0;line-height:1.55;max-width:760px;opacity:.95}
+.hero .stamp{position:absolute;right:26px;top:22px;border:3px solid var(--orange);color:var(--orange);font-weight:800;letter-spacing:.1em;padding:4px 12px;transform:rotate(8deg);border-radius:6px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .12s, box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,61,76,.12)}
+.card .num{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.card .state{margin-top:auto;font-size:13px;font-weight:600}
+.card.solved{border-color:var(--ok);background:linear-gradient(0deg,var(--ok-soft),#fff 60%)}
+.card.solved .state{color:var(--ok)}
+.card.bonus{border-style:dashed;border-color:var(--orange)}
+.card.vault{background:var(--night);color:#fff;border-color:var(--night)}
+.card.vault p{color:#c9d6dc} .card.vault .num{color:var(--orange-2)}
+.letter{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--ok);color:#fff;font-weight:800;margin-left:6px}
+/* Station */
+.station{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px}
+.station .back{border:0;background:transparent;color:var(--petrol);font-weight:600;padding:0;margin-bottom:12px}
+.station h2{margin:0 0 6px;font-size:23px}
+.station .lead{color:var(--ink-2);line-height:1.55;margin:4px 0 16px}
+.mail{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.mail .h{background:#f6f8fa;padding:10px 14px;font-size:13.5px;display:grid;grid-template-columns:62px 1fr;gap:3px 10px;border-bottom:1px solid var(--line)}
+.mail .h .k{color:var(--ink-3)}
+.mail .b{padding:14px 16px;white-space:pre-wrap;line-height:1.6}
+.mail.bad .b{background:#fffafa}
+.attach{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding:8px 16px;background:#fbfcfd}
+.task{background:var(--petrol-soft);border-radius:10px;padding:12px 16px;margin:16px 0 10px;font-weight:600;color:var(--petrol)}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q .qt{font-weight:600;margin-bottom:8px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;cursor:pointer;line-height:1.4;white-space:pre-wrap}
+.opt:hover{background:#f4f7f9}
+.opt input{margin-top:3px;accent-color:var(--petrol)}
+.opt.right{background:var(--ok-soft)} .opt.wrong{background:var(--bad-soft)}
+.repair{display:grid;grid-template-columns:1fr;gap:10px}
+.repair .orig{font-size:13.5px;color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(194,59,50,.45)}
+.repair select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.repair .row{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.repair .row.right{border-color:var(--ok);background:var(--ok-soft)} .repair .row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.seg{border-radius:3px;cursor:pointer}
+.seg:hover{background:#fff7c2;outline:1px dashed #d1b300}
+.seg.marked{background:var(--mark)}
+.seg.r-hit{background:var(--ok-soft);outline:2px solid var(--ok)}
+.seg.r-false{background:var(--bad-soft);outline:2px solid var(--bad)}
+.seg.r-miss{background:var(--miss-soft);outline:2px dashed var(--miss)}
+.order li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:6px 0;background:#fff;white-space:pre-wrap;line-height:1.4}
+.order{list-style:none;padding:0;margin:0}
+.order li .pos{width:26px;height:26px;flex:none;border-radius:50%;background:var(--petrol-soft);color:var(--petrol);display:grid;place-items:center;font-weight:700;font-size:13px}
+.order li .txt{flex:1}
+.order li .mv{display:flex;flex-direction:column;gap:2px}
+.order li .mv button{border:1px solid var(--line);background:#fff;border-radius:5px;width:30px;height:22px;font-size:11px;line-height:1}
+.order li.right{border-color:var(--ok);background:var(--ok-soft)} .order li.right .pos{background:var(--ok);color:#fff}
+.order li.wrong{border-color:var(--bad)}
+.ccgrid td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}
+.ccgrid{width:100%;border-collapse:collapse}
+.ccgrid .seg3{display:flex;gap:4px;justify-content:flex-end}
+.ccgrid .seg3 button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 12px;font-weight:600;font-size:13px}
+.ccgrid .seg3 button.sel{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.ccgrid tr.right td{background:var(--ok-soft)} .ccgrid tr.wrong td{background:var(--bad-soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 16px;font-size:14.5px;color:var(--ink)}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--petrol);border-color:var(--petrol);color:#fff} .btn.primary:hover{background:var(--petrol-2)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.ghost{border:0;background:transparent;color:var(--ink-3);font-size:13px;text-decoration:underline}
+.feedback{margin-top:14px;padding:12px 16px;border-radius:10px;line-height:1.5}
+.feedback.bad{background:var(--bad-soft);color:#7d2620}
+.feedback.ok{background:var(--ok-soft);color:#145c33}
+.hints{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.hint{background:var(--orange-soft);border:1px solid #f3cf9f;border-radius:9px;padding:9px 14px;margin:8px 0;font-size:14px;line-height:1.45}
+.vault-box{background:var(--night);color:#fff;border-radius:16px;padding:28px 30px}
+.vault-box input{font-size:28px;letter-spacing:.35em;text-transform:uppercase;padding:10px 14px;border-radius:10px;border:2px solid var(--orange);background:var(--night-2);color:#fff;width:260px;text-align:center}
+.brief{background:#fff;color:var(--ink);border-radius:14px;padding:22px 26px;margin-top:20px;line-height:1.55}
+.brief h3{margin:16px 0 6px;font-size:16px;color:var(--petrol)}
+.brief ul{margin:4px 0;padding-left:22px}
+.brief li{margin:3px 0}
+.yes li::marker{content:"✔  ";color:var(--ok)} .no li::marker{content:"✘  ";color:var(--bad)}
+.modal-bg{position:fixed;inset:0;background:rgba(5,15,20,.6);display:grid;place-items:center;z-index:100;padding:20px}
+.modal{background:#fff;border-radius:16px;max-width:580px;width:100%;padding:26px 28px;box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 10px} .modal p{line-height:1.55;margin:8px 0}
+.modal .actions{justify-content:flex-end}
+.modal label{display:block;font-weight:600;margin-top:12px;font-size:14px}
+.modal input[type=text],.modal input[type=password]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;margin-top:4px}
+.big{font-size:48px;line-height:1;margin-bottom:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;font-size:14px;z-index:200}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.rules div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+.rules b{color:var(--orange-2)}
+.footer-note{font-size:12.5px;color:var(--ink-3);text-align:center;margin-top:26px}
+@media (max-width:760px){.top{flex-wrap:wrap}.code span{width:22px;height:28px;font-size:15px}.station{padding:18px}}
 </style>
 </head>
 <body>
-<header><div class="shell brand"><div class="logo" aria-hidden="true">🚲</div><div><strong>Kinder-Fahrzeug-Basar Günzach</strong><small>Samstag, 13. März 2027 · Elternbeirat Kindergarten Fußstapfen</small></div></div></header>
-<main class="shell">
-<div class="eyebrow">Offline-Artikelliste · Version 2.7</div>
-<h1>Fahrzeuge anmelden</h1>
-<p class="muted">Bis zu 40 Fahrzeuge in einer Anmeldung. Keine App-Installation und kein PDF erforderlich.</p>
-<div class="notice"><strong>So funktioniert’s</strong><p>Kontaktdaten und Fahrzeuge eintragen, Angaben prüfen und die fertige Anmeldung per E-Mail an den Elternbeirat senden. Du erhältst anschließend vom Basar-Team deine Verkäufernummer und die Etiketten.</p><p class="muted">Mit * gekennzeichnete Felder sind Pflichtfelder.</p></div>
-<div id="startupWarning" role="alert" style="background:#fff1ed;border:1px solid #dca69b;border-radius:12px;padding:16px;margin:16px 0;color:#8c2921"><strong>Das Formular ist noch nicht einsatzbereit.</strong><p style="margin:8px 0 0">Wenn dieser Hinweis stehen bleibt, werden die benötigten Skripte nicht ausgeführt. Bitte öffne den Weblink der Artikelliste direkt in Safari oder Chrome (nicht in WhatsApp, Owlfiles oder einer Dateivorschau). Falls du schon im Browser bist, lade die Seite neu und prüfe, ob JavaScript aktiviert ist.</p></div>
-<form id="form" novalidate hidden>
-<section class="card"><div class="head"><span class="step">1</span><h2>Verkäuferangaben</h2></div><div class="body grid">
-<div><label for="name">Vor- und Nachname *</label><input id="name" autocomplete="name" maxlength="120" required placeholder="Vor- und Nachname"></div>
-<div><label for="code">Verkäufernummer</label><input id="code" maxlength="40" placeholder="Wird vom Basar-Team vergeben"></div>
-<div class="wide"><label for="street">Straße und Hausnummer *</label><input id="street" autocomplete="street-address" maxlength="150" required placeholder="Hauptstraße 12"></div>
-<div><label for="zipCity">Ort *</label><input id="zipCity" autocomplete="address-level2" maxlength="120" required placeholder="z. B. Obergünzburg"></div>
-<div><label for="phone">Handynummer (freiwillig)</label><input id="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="0170 …"></div>
-<div class="wide"><label for="email">E-Mail-Adresse *</label><input id="email" type="email" autocomplete="email" maxlength="200" required placeholder="name@beispiel.de"></div>
-</div></section>
-<section class="card"><div class="head"><span class="step">2</span><h2>Artikelliste</h2><span class="count" id="count">1 / 40</span></div><div class="body"><p class="muted">Bitte jedes Fahrzeug einzeln erfassen. Die Fahrzeugart kannst du frei eintippen. Marke angeben, soweit bekannt.</p><div id="items"></div><button id="add" class="full" type="button">＋ Weiteres Fahrzeug hinzufügen</button><div class="summary"><span>Gesamter Verkaufspreis<br><small class="muted" id="amount">1 Fahrzeug</small></span><strong id="total">0,00 €</strong></div></div></section>
-<section class="card"><div class="head"><span class="step">3</span><h2>Angaben bestätigen</h2></div><div class="body"><label class="check"><input type="checkbox" id="agree" required><span>Hiermit bestätige ich, dass meine Angaben richtig sind. Mit dem Absenden der Artikelliste stimme ich den Teilnahmebedingungen zu. *</span></label><button class="primary full" type="submit">Angaben prüfen &amp; Anmeldung vorbereiten</button><div id="error" class="error" role="alert" hidden></div></div></section>
-</form>
-<section id="output" class="card" hidden><div class="head"><span class="step">4</span><h2>Anmeldung versenden</h2></div><div class="body">
-<p><strong>Deine Anmeldung ist vorbereitet – noch nicht versendet.</strong></p><span id="id" hidden></span><p class="muted" id="overview"></p>
-<p>Empfänger: <strong class="recipient">elternbeirat-kiga-guenzach@web.de</strong></p>
-<a id="mail" class="btn primary full" href="mailto:elternbeirat-kiga-guenzach@web.de">E-Mail mit Artikelliste öffnen</a><p class="muted" id="mailHint" style="margin-top:8px"></p>
-<button class="full navy" id="copy" type="button">Vollständigen Anmeldetext kopieren</button>
-<p class="muted" style="margin-top:15px">Alternativ eine Anmeldedatei speichern und an die E-Mail anhängen. Das Basar-Team kann alle drei Dateiformate und den vollständigen E-Mail-Text einlesen. Eine einzige Variante genügt.</p>
-<div class="actions"><button type="button" data-format="json">Anmeldedatei speichern (JSON)</button><button type="button" data-format="csv">Anmeldedatei speichern (CSV / Excel)</button><button type="button" data-format="txt">Anmeldedatei speichern (TXT / Text)</button><button type="button" id="copyAddress">E-Mail-Adresse kopieren</button></div>
-<div id="status" class="status" role="status" aria-live="polite"></div>
-<label for="preview" style="margin-top:16px">Vollständiger Nachrichtentext</label><textarea class="preview" id="preview" readonly></textarea><p class="muted">Falls Kopieren nicht funktioniert: Text im Feld länger antippen, alles auswählen und manuell kopieren. Danach in deiner E-Mail-App einfügen.</p>
-</div></section>
-<div class="privacy"><strong>Hinweise zum Datenschutz</strong><p>Aufgrund der DSGVO behalten wir uns vor, Ihre personenbezogenen Daten im Rahmen unserer Veranstaltungsmodalitäten zu nutzen. Verkäuferdaten werden den jeweiligen Mitarbeitern im Basar insofern zugänglich gestellt, als dies für die Abrechnung und Abwicklung erforderlich ist. Wir versichern, diese nicht an Dritte weiterzugeben.</p><p>Veranstalter: Elternbeirat Kindergarten Fußstapfen Günzach. Dieses Formular überträgt keine Daten automatisch und speichert keine Eingaben dauerhaft. Bitte nicht schließen, bevor du deine Anmeldung kopiert oder gespeichert hast. Für den E-Mail-Versand ist eine E-Mail-App bzw. ein Webmail-Zugang erforderlich.</p></div>
-<footer>Kinder-Fahrzeug-Basar Günzach · Offline-Artikelliste 2.7</footer>
-</main>
-<template id="itemTemplate"><div class="item"><div class="itemtop"><strong class="item-title"></strong><button type="button" class="remove">Entfernen</button></div><div class="grid">
-<div><label data-label="category">Fahrzeugart *</label><input type="text" data-k="category" maxlength="120" required placeholder="z. B. Fahrrad, Bobbycar, Roller" autocapitalize="sentences"></div>
-<div><label data-label="brand">Marke / Modell</label><input data-k="brand" maxlength="120" placeholder="z. B. Puky, Woom"></div>
-<div class="wide"><label data-label="description">Beschreibung (Farbe, Größe, Besonderheiten) *</label><input data-k="description" maxlength="400" required placeholder="z. B. blau, 12 Zoll, mit Stützrädern"></div>
-<div><label data-label="price">Preis in Euro (€) *</label><input data-k="price" inputmode="decimal" maxlength="16" required placeholder="z. B. 35,00"></div>
-</div></div></template>
+<header class="top">
+  <div class="logo"><span class="dot">D</span>DAXER <small>Krisenraum</small></div>
+  <div class="spacer"></div>
+  <div class="team" id="team"></div>
+  <div class="code" id="code" title="Tresor-Code"></div>
+  <div class="clock" id="clock"><small>Restzeit</small>35:00</div>
+</header>
+<main class="wrap" id="app"></main>
+
 <script>
-'use strict';
-const $=s=>document.querySelector(s), items=$('#items'), form=$('#form'), MAX=40, EMAIL='elternbeirat-kiga-guenzach@web.de', EVENT='Kinder-Fahrzeug-Basar Günzach (13.03.2027)';
-const currency=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
-let rowId=0, prepared=null;
-function makeId(){try{if(crypto.randomUUID)return crypto.randomUUID();const a=crypto.getRandomValues(new Uint8Array(16));return 'basar-'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'basar-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)}}
-const registrationId=makeId();
-function priceCents(value){let s=String(value).trim();if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'');if(!/^\d+([,.]\d{1,2})?$/.test(s))return null;const p=s.replace(',','.').split('.');const cents=Number(p[0])*100+Number((p[1]||'').padEnd(2,'0'));return Number.isSafeInteger(cents)&&cents>0?cents:null}
-function rows(){return Array.from(items.children)}
-function invalidate(){prepared=null;$('#output').hidden=true;$('#error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
-function refresh(){const r=rows();r.forEach((el,i)=>{el.querySelector('.item-title').textContent='Fahrzeug '+(i+1);el.querySelector('.remove').disabled=r.length===1;el.querySelector('.remove').setAttribute('aria-label','Fahrzeug '+(i+1)+' entfernen')});$('#count').textContent=r.length+' / '+MAX;$('#amount').textContent=r.length+(r.length===1?' Fahrzeug':' Fahrzeuge');$('#add').disabled=r.length>=MAX;$('#add').textContent=r.length>=MAX?'Maximum von 40 Fahrzeugen erreicht':'＋ Weiteres Fahrzeug hinzufügen';$('#total').textContent=currency(r.reduce((a,x)=>a+(priceCents(x.querySelector('[data-k=price]').value)||0),0)/100)}
-function add(focus=false){if(rows().length>=MAX)return;const el=$('#itemTemplate').content.firstElementChild.cloneNode(true), n=++rowId;el.querySelectorAll('[data-k]').forEach(f=>{f.id='vehicle-'+n+'-'+f.dataset.k;el.querySelector('[data-label='+f.dataset.k+']').htmlFor=f.id});const cat=el.querySelector('[data-k=category]');el.querySelector('.remove').addEventListener('click',()=>{if(rows().length<=1)return;el.remove();invalidate();refresh()});items.append(el);invalidate();refresh();if(focus)cat.focus()}
-$('#add').addEventListener('click',()=>add(true));form.addEventListener('input',()=>{invalidate();refresh()});form.addEventListener('change',()=>{invalidate();refresh()});
-function fail(field,message){$('#error').textContent=message;$('#error').hidden=false;field.setAttribute('aria-invalid','true');field.focus();return null}
-function collect(){const get=id=>$('#'+id).value.trim();for(const [id,label] of [['name','deinen Vor- und Nachnamen'],['street','Straße und Hausnummer'],['zipCity','deinen Wohnort'],['email','deine E-Mail-Adresse']]){if(!get(id))return fail($('#'+id),'Bitte gib '+label+' an.')}
-if(!/\p{L}/u.test(get('zipCity')))return fail($('#zipCity'),'Bitte gib deinen Wohnort an, z. B. Obergünzburg. Eine PLZ ist nicht erforderlich.');
-if(get('phone')&&(!/^\+?[\d\s()/.-]+$/.test(get('phone'))||get('phone').replace(/\D/g,'').length<6||get('phone').replace(/\D/g,'').length>20))return fail($('#phone'),'Bitte überprüfe deine Handynummer.');
-if(!$('#email').validity.valid||!/^\S+@\S+\.\S+$/.test(get('email')))return fail($('#email'),'Bitte überprüfe deine E-Mail-Adresse.');
-const entries=[];for(const [i,el] of rows().entries()){const f=k=>el.querySelector('[data-k='+k+']'),v=k=>f(k).value.trim(), prefix='Fahrzeug '+(i+1)+': ';if(!v('category'))return fail(f('category'),prefix+'Bitte gib eine Fahrzeugart ein.');if(!v('description'))return fail(f('description'),prefix+'Bitte ergänze die Beschreibung.');const cents=priceCents(v('price'));if(cents===null)return fail(f('price'),prefix+'Bitte gib einen positiven Eurobetrag ein, z. B. 35,50 oder 1542.');entries.push({category:v('category'),categoryDetail:'',brand:v('brand'),description:v('description'),price:cents/100})}
-if(!$('#agree').checked)return fail($('#agree'),'Bitte bestätige die Richtigkeit deiner Angaben und die Teilnahmebedingungen.');return {schema:'basar-anmeldung/v1',event:EVENT,submissionId:registrationId,submittedAt:new Date().toISOString(),termsAccepted:true,termsAcceptedAt:new Date().toISOString(),seller:{id:get('code'),name:get('name'),street:get('street'),zipCity:get('zipCity'),email:get('email'),phone:get('phone')},items:entries}}
-function total(d){return d.items.reduce((a,x)=>a+Math.round(x.price*100),0)/100}
-function message(d){const s=d.seller;return ['Hallo Basar-Team,','','hiermit melde ich folgende Fahrzeuge zum Kinder-Fahrzeug-Basar Günzach am 13.03.2027 an.','','Anmelde-ID: '+d.submissionId,'Verkäufernummer: '+(s.id||'noch nicht vergeben'),'Name: '+s.name,'Straße: '+s.street,'Ort: '+s.zipCity,...(s.phone?['Telefon: '+s.phone]:[]),'E-Mail: '+s.email,'','ARTIKELLISTE',...d.items.flatMap((x,i)=>['',`${i+1}. ${x.category}${x.categoryDetail?' – '+x.categoryDetail:''}`,'Marke / Modell: '+(x.brand||'nicht angegeben'),'Beschreibung: '+x.description,'Preis: '+currency(x.price)]),'','Anzahl Fahrzeuge: '+d.items.length,'Gesamtpreis: '+currency(total(d)),'','Ich bestätige die Richtigkeit meiner Angaben und stimme den Teilnahmebedingungen zu.','','Viele Grüße',s.name].join('\n')}
-// Some Android file viewers/mail handoffs corrupt percent-encoded UTF-8.
-// Direct email therefore uses an ASCII-only representation. The original remains in the preview and exports.
-function mailSafe(text){const replacements={'ä':'ae','ö':'oe','ü':'ue','Ä':'Ae','Ö':'Oe','Ü':'Ue','ß':'ss','ẞ':'SS','€':' EUR','–':'-','—':'-','−':'-','‘':"'",'’':"'",'„':'"','“':'"','”':'"','…':'...','ø':'o','Ø':'O','ł':'l','Ł':'L','æ':'ae','Æ':'AE','œ':'oe','Œ':'OE','đ':'d','Đ':'D'};return String(text).replace(/[äöüÄÖÜßẞ€–—−‘’„“”…øØłŁæÆœŒđĐ]/g,c=>replacements[c]).replace(/[\u00a0\u202f]/g,' ').normalize('NFD').replace(/\p{M}/gu,'').replace(/ {2,}EUR/g,' EUR')}
-function mailto(subject,body){return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}
-form.addEventListener('submit',e=>{
- e.preventDefault();invalidate();const d=collect();if(!d)return;prepared=d;
- const msg=message(d), subject='Artikelliste Fahrzeugbasar Günzach – '+d.seller.name;
- $('#id').textContent=d.submissionId;$('#overview').textContent=d.items.length+' Fahrzeug(e) · Gesamtpreis '+currency(total(d));$('#preview').value=msg;
- const safeSubject=mailSafe(subject), safeBody=mailSafe(msg), ascii=/^[\x00-\x7F]*$/;
- const unsupported=!ascii.test(safeSubject)||!ascii.test(safeBody);
- let uri=unsupported?'':mailto(safeSubject,safeBody);const short=unsupported||uri.length>1800;
- if(short){uri=mailto('Artikelliste Fahrzeugbasar Guenzach','');}
- $('#mail').href=uri;$('#mail').textContent=short?'E-Mail öffnen (Liste noch einfügen)':'E-Mail mit Artikelliste öffnen';
- $('#mailHint').textContent=short?'Die Liste ist zu lang oder enthält Zeichen, die nicht sicher per E-Mail-Link übertragen werden können. Bitte zuerst den vollständigen Text kopieren oder eine Datei speichern, dann in der E-Mail einfügen bzw. anhängen.':'Die Artikelliste wird als E-Mail-Text übertragen. Bitte vor dem Senden prüfen. Für Original-Umlaute kannst du den vollständigen Text kopieren und einfügen.';
- $('#status').textContent='';$('#output').hidden=false;$('#output').scrollIntoView({block:'start',behavior:'smooth'});
-});
-function csvCell(value){let s=String(value??'');if(/^'/.test(s)||/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-function csv(d){const s=d.seller;const header=['Anmelde-ID','Verkäufernummer','Name','Straße','Ort','E-Mail','Telefon','Position','Fahrzeugart','Sonstiges','Marke / Modell','Beschreibung','Preis EUR','Teilnahmebedingungen bestätigt','Anzahl Fahrzeuge','Gesamtpreis EUR'];return '\ufeff'+[header,...d.items.map((x,i)=>[d.submissionId,s.id,s.name,s.street,s.zipCity,s.email,s.phone,i+1,x.category,x.categoryDetail,x.brand,x.description,x.price.toFixed(2).replace('.',','),'Ja',d.items.length,total(d).toFixed(2).replace('.',',')])].map(r=>r.map(csvCell).join(';')).join('\r\n')+'\r\n'}
-function download(format){if(!prepared)return;const d=prepared;const safe=d.seller.name.replace(/[^\p{L}\p{N}-]+/gu,'_').slice(0,70)||'Anmeldung';const filename='Basar_Artikelliste_'+safe+'_'+d.submissionId.slice(-12)+'.'+format;const data=format==='json'?JSON.stringify(d,null,2):format==='csv'?csv(d):message(d).replace(/\n/g,'\r\n');const type={json:'application/json',csv:'text/csv',txt:'text/plain'}[format];const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('#status').textContent='Speichern angefordert: '+filename+'. Bitte prüfe die Downloads bzw. die Dateien-App und hänge die Datei bei Bedarf an deine E-Mail an.'}
-document.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>download(b.dataset.format)));
-async function copyText(value,isAddress=false){if(!prepared)return;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);$('#status').textContent=isAddress?'E-Mail-Adresse kopiert.':'Vollständiger Anmeldetext kopiert. Bitte in die E-Mail einfügen.';return}}catch(e){}const t=isAddress?document.createElement('textarea'):$('#preview');if(isAddress){t.value=value;t.style.cssText='position:fixed;left:8px;top:8px;opacity:.01;width:1px;height:1px';document.body.appendChild(t)}let ok=false;try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(e){}if(isAddress)t.remove();$('#status').textContent=ok?(isAddress?'E-Mail-Adresse kopiert.':'Anmeldetext kopiert.'):(isAddress?'Bitte die E-Mail-Adresse oben manuell kopieren.':'Automatisches Kopieren nicht möglich. Der Text steht unten zum manuellen Auswählen und Kopieren bereit.')}
-$('#copy').addEventListener('click',()=>{if(prepared)copyText(message(prepared))});$('#copyAddress').addEventListener('click',()=>copyText(EMAIL,true));add();
-if(rows().length===1){form.hidden=false;$('#startupWarning').hidden=true;}
+"use strict";
+/* =====================================================
+   Spieldaten
+   ===================================================== */
+const TOTAL_MIN = 35, HINT_PENALTY = 2, BONUS_REWARD = 2;
+const CODEWORD = "PROFIS";
+const TEACHER_HASH = 1809178514; // Lehrer-Code, siehe Lehrerinfo
+
+const STATIONS = [
+{
+  id:1, letter:"P", title:"Der Ton macht die Musik", teaser:"Lucas erste Antwort an Herrn Kessler. Autsch.",
+  type:"repair",
+  lead:"Herr Kessler hat sich höflich nach seinen 12 Paletten Skiausrüstung erkundigt. Das hier hat Luca ihm geantwortet:",
+  mail:{from:"Luca Brenner <luca.brenner@daxer-logistik.de>", to:"Stefan Kessler <s.kessler@sportwelt-allgaeu.de>", subject:"AW: Lieferung", body:"Hi Stefan, 👋\n\nchill mal, die Paletten kommen schon noch 😅 Bei uns ist halt grad viel los. Kann ja mal passieren.\n\nMeld dich halt wenn noch was ist.\n\nGrüße Luca"},
+  task:"Repariert die Mail: Wählt für jede Stelle die professionelle Formulierung.",
+  rows:[
+    {orig:"Hi Stefan, 👋", opts:["Hallo Stefan,","Sehr geehrter Herr Kessler,","Hey Herr Kessler 👋"], ok:1},
+    {orig:"chill mal, die Paletten kommen schon noch 😅", opts:["keine Sorge, die Paletten kommen schon noch.","entschuldigen Sie bitte, dass sich die Lieferung Ihrer 12 Paletten verzögert.","die Paletten sind halt noch nicht da."], ok:1},
+    {orig:"Bei uns ist halt grad viel los. Kann ja mal passieren.", opts:["Das ist im Dezember leider ganz normal.","Schuld ist unser Lager, nicht ich.","Die Sendung wurde versehentlich falsch verladen. Wir haben sie gefunden und liefern sie so schnell wie möglich nach."], ok:2},
+    {orig:"Meld dich halt wenn noch was ist.", opts:["Für Rückfragen erreichen Sie mich unter 0831 5520-233.","Schreib halt, wenn noch was ist.","Bitte sehen Sie von weiteren Nachfragen ab."], ok:0},
+    {orig:"Grüße Luca", opts:["LG Luca","Mit freundlichen Grüßen\nLuca Brenner\nKundenservice | Daxer Logistik GmbH","Cheers, Luca"], ok:1}
+  ],
+  hints:["Fragt euch bei jeder Stelle: Würde das ein Profi an einen wichtigen Kunden schreiben, den er nicht privat kennt?","Gute Kundenmails entschuldigen sich, ohne anderen die Schuld zu geben – und erklären kurz, was passiert ist."]
+},
+{
+  id:2, letter:"R", title:"Betreff gesucht", teaser:"Luca schreibt Betreffzeilen wie SMS.",
+  type:"mc",
+  lead:"In Lucas Postausgang stehen Mails mit Betreffzeilen wie „Info“, „Frage“ und „Hilfe!!“. Niemand weiß, worum es geht. Welcher Betreff wäre jeweils der beste?",
+  task:"Wählt für jede Situation den besten Betreff.",
+  questions:[
+    {q:"Luca teilt Herrn Kessler den neuen Liefertermin mit.", opts:["Info","Neuer Liefertermin für Ihre 12 Paletten (Auftrag 55-1832)","WICHTIG!!! LIEFERUNG"], ok:1},
+    {q:"Luca bittet das Lager, zu prüfen, wo die Paletten gerade stehen.", opts:["Frage","Hilfe!!","Bitte um Prüfung: Standort Auftrag 55-1832 (Sportwelt Allgäu)"], ok:2},
+    {q:"Luca schlägt Herrn Kessler einen Gesprächstermin vor.", opts:["Gesprächstermin zur Lieferverzögerung – Vorschlag Donnerstag, 10 Uhr","Termin?","AW: AW: AW: Lieferung"], ok:0},
+    {q:"Luca leitet die Beschwerde von Herrn Kessler an seine Teamleiterin weiter.", opts:["WG: (kein Betreff)","FYI","WG: Beschwerde Sportwelt Allgäu – bitte um Rückruf bis heute 15 Uhr"], ok:2}
+  ],
+  hints:["Ein guter Betreff beantwortet: Worum geht es – und was soll der Empfänger tun?","Konkrete Angaben wie Auftragsnummer, Termin oder Frist machen einen Betreff stark. Großbuchstaben und „!!“ nicht."]
+},
+{
+  id:3, letter:"O", title:"Der offene Verteiler", teaser:"40 Kunden – und jeder sieht jeden.",
+  type:"cc",
+  lead:"Luca hat allen 40 Kunden seiner Abteilung Weihnachtsgrüße geschickt – alle Adressen offen im CC. Darunter: Herr Kessler und die Firma SportProfi Kempten, sein größter Konkurrent. Jetzt kennt jeder Kunde alle anderen Kunden von Daxer.",
+  mail:{from:"Luca Brenner <luca.brenner@daxer-logistik.de>", to:"luca.brenner@daxer-logistik.de", cc:"s.kessler@sportwelt-allgaeu.de; einkauf@sportprofi-kempten.de; info@bergkaese-rimmele.de; m.huber@autohaus-huber.de; dispo@lindner-getraenke.de; … (35 weitere)", subject:"Frohe Weihnachten!!!", body:"Hallo an alle,\n\nfrohe Weihnachten und einen guten Rutsch!\n\nLuca"},
+  task:"Wohin gehören die Empfänger? Wählt für jede Situation: An, CC oder BCC.",
+  rows:[
+    {q:"Ein Gruß an 40 Kunden, die sich untereinander nicht kennen.", ok:"BCC"},
+    {q:"Herr Kessler soll den neuen Liefertermin bestätigen.", ok:"An"},
+    {q:"Teamleiterin Frau Sommer soll eure Antwort an Herrn Kessler mitlesen, muss aber nichts tun.", ok:"CC"},
+    {q:"Ein Kollege aus dem Lager soll informiert sein, dass die Paletten Donnerstag rausgehen.", ok:"CC"}
+  ],
+  extra:{q:"Warum war Lucas CC-Mail ein echtes Problem?", opts:["CC-Mails kommen später an als normale Mails.","Jeder Kunde sieht die Adressen aller anderen – das verstößt gegen den Datenschutz (DSGVO), und Konkurrenten erfahren, wer bei Daxer Kunde ist.","Weihnachtsgrüße darf man nicht per Mail verschicken."], ok:1},
+  hints:["An = soll handeln. CC = soll mitlesen. BCC = unsichtbar für alle anderen Empfänger.","Mailadressen sind personenbezogene Daten. Wer sie ohne Erlaubnis an Fremde weitergibt, verstößt gegen die DSGVO."]
+},
+{
+  id:4, letter:"F", title:"Allen antworten", teaser:"Eine interne Mail – die nicht intern blieb.",
+  type:"spot",
+  lead:"Diese Mail wollte Luca nur ans Lager und an seine Teamleiterin schicken. Er hat auf „Allen antworten“ geklickt – ohne die Empfänger zu prüfen.",
+  task:"Klickt alle Stellen an, die hier schiefgelaufen sind. Achtung: Fehlalarme zählen auch!",
+  mail:{fromTxt:"Luca Brenner <luca.brenner@daxer-logistik.de>",
+    to:[["lager-kempten@daxer-logistik.de",null],["n.sommer@daxer-logistik.de",null],["s.kessler@sportwelt-allgaeu.de","Herr Kessler steht noch in der Empfängerliste! Bei „Allen antworten“ immer prüfen, wer alles mitliest."]],
+    subject:"AW: Lieferung Sportwelt",
+    body:[["Hi zusammen,",null],["\n\n",null],["die Sportwelt-Paletten stehen anscheinend in Kassel.",null],[" ",null],["Der Kessler nervt echt, der soll sich mal nicht so anstellen.","Abfällig über einen Kunden schreiben geht nie – auch nicht intern. Und hier liest er es sogar selbst."],[" ",null],["Kann die jemand bis Donnerstag nach Kempten holen?",null],["\n\n",null],["Ich hab ihm geschrieben, dass sie morgen kommen, damit er Ruhe gibt.","Luca hat dem Kunden einen Termin versprochen, von dem er wusste, dass er nicht stimmt. Das zerstört Vertrauen."],["\n\n",null],["Luca",null]]},
+  extra:{q:"Was hätte Luca tun müssen?", opts:["Die Mail auf Englisch schreiben, dann versteht der Kunde sie nicht.","Vor dem Senden die Empfänger prüfen – und über Kunden niemals abfällig schreiben, auch nicht intern.","Die Mail als „vertraulich“ markieren."], ok:1},
+  hints:["Schaut euch nicht nur den Text an, sondern auch die Kopfzeile: Wer bekommt die Mail?","Es sind genau drei Fehlerstellen: eine in den Empfängern, zwei im Text."]
+},
+{
+  id:5, letter:"I", title:"Was will Luca eigentlich?", teaser:"„kannst du das mit dem ding machen“",
+  type:"order",
+  lead:"So hat Luca das Lager um Hilfe gebeten:",
+  mail:{from:"Luca Brenner <luca.brenner@daxer-logistik.de>", to:"markus.lang@daxer-logistik.de", subject:"(kein Betreff)", body:"kannst du das mit dem ding machen wegen sportwelt, eilt"},
+  task:"Bringt die Bausteine der verbesserten Mail in die richtige Reihenfolge.",
+  blocks:[
+    "Betreff: Bitte um Prüfung: Standort Auftrag 55-1832 (Sportwelt Allgäu) – bis heute 14 Uhr",
+    "Hallo Herr Lang,",
+    "ich bitte Sie, den Standort von 12 Paletten zu prüfen (Auftrag 55-1832, Kunde Sportwelt Allgäu).",
+    "Laut System wurden sie am Montag in Kempten verladen, beim Kunden sind sie aber nie angekommen.",
+    "Bitte geben Sie mir bis heute 14 Uhr Bescheid – der Kunde wartet auf eine Rückmeldung.",
+    "Vielen Dank für Ihre Hilfe!",
+    "Viele Grüße\nLuca Brenner\nKundenservice | Durchwahl -233"
+  ],
+  hints:["Aufbau einer guten Mail: Betreff → Anrede → Anliegen → Details → Frist → Dank → Gruß und Signatur.","Das Anliegen (die Bitte) kommt direkt nach der Anrede – die Erklärung dazu erst danach."]
+},
+{
+  id:6, letter:"S", title:"Falscher Anhang, falsches Konto", teaser:"Ein Anhang zu viel – und eine Mail, die keine ist.",
+  type:"multi",
+  lead:"Luca wollte Herrn Kessler das Angebot für die Expresszustellung schicken. Angehängt hat er aber die Datei „Preisliste_Bergkaese_Rimmele_2027.pdf“ – die geheimen Preise eines anderen Kunden.",
+  mail:{from:"Luca Brenner <luca.brenner@daxer-logistik.de>", to:"Stefan Kessler <s.kessler@sportwelt-allgaeu.de>", subject:"Angebot", body:"Hallo Herr Kessler,\n\nanbei das Angebot.\n\nGruß Luca", attach:"📎 Preisliste_Bergkaese_Rimmele_2027.pdf (184 KB)"},
+  task:"Teil A: Was hätte Luca vor dem Senden prüfen müssen? Kreuzt alle richtigen Antworten an.",
+  checks:[["Ist der richtige Anhang dran? (Dateiname prüfen)",true],["Stimmen die Empfänger?",true],["Enthält der Anhang vertrauliche Daten anderer Kunden?",true],["Ist die Schriftart schön genug?",false],["Ist es schon nach 17 Uhr?",false]],
+  extra:{q:"Teil B: Kurz danach kommen drei Mails „von Sportwelt Allgäu“. Eine davon ist Betrug. Welche?", opts:["Von: s.kessler@sportwelt-allgaeu.de\nBetreff: Rückfrage zum Liefertermin","Von: buchhaltung@sportwelt-allgaeu.de\nBetreff: Rechnung Oktober – Kundennummer 40177","Von: s.kessler@sportwelt-allgaeu.co\nBetreff: DRINGEND und vertraulich: Überweisen Sie die Gutschrift ab sofort auf unser neues Konto im Ausland"], ok:2},
+  hints:["Vor jedem Senden: Empfänger, Betreff, Anhang – dreimal kurz hinschauen.","Bei Teil B: Vergleicht die Absenderadressen ganz genau, Buchstabe für Buchstabe – und achtet auf Druck und Geheimhaltung."]
+}
+];
+const BONUS = {
+  title:"Feinschliff: Anrede und Gruß", teaser:"Freiwillig – bringt 2 Minuten zurück.",
+  questions:[
+    {q:"Der Empfänger ist Herr Weber mit Doktortitel. Welche Anrede ist richtig?", opts:["Sehr geehrter Herr Dr. Weber,","Sehr geehrter Dr. Herr Weber,","Sehr geehrter Herr Doktor Weber!"], ok:0},
+    {q:"Nach „Sehr geehrte Frau Lindner,“ geht es so weiter:", opts:["Vielen Dank für Ihre Nachricht.","vielen Dank für Ihre Nachricht.","vielen Dank für ihre Nachricht."], ok:1},
+    {q:"Welche Grußformel passt an einen neuen Kunden?", opts:["LG","Ciao und bis bald","Mit freundlichen Grüßen"], ok:2},
+    {q:"Ihr schreibt an Frau Ott und Herrn Lang gleichzeitig:", opts:["Sehr geehrte Frau Ott, sehr geehrter Herr Lang,","Hallo ihr zwei,","Sehr geehrte Damen, Herren,"], ok:0},
+    {q:"Ihr kennt den Namen des Empfängers nicht:", opts:["Hallo zusammen,","Sehr geehrte Damen und Herren,","An wen es betrifft,"], ok:1}
+  ]
+};
+
+/* =====================================================
+   Zustand
+   ===================================================== */
+const KEY = "daxer-escape-v1";
+const blank = () => ({team:["",""], start:null, solved:{}, teacher:{}, hints:{}, bonus:false, finished:null, view:"home", st:{}});
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app = $("#app");
+function toast(msg){ const t = document.createElement("div"); t.className="toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+function modal(html, buttons){
+  return new Promise(res => {
+    const bg = document.createElement("div"); bg.className = "modal-bg";
+    bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}<div class="actions"></div></div>`;
+    buttons.forEach(b => { const x = document.createElement("button"); x.className = "btn "+(b.cls||""); x.textContent = b.label; x.onclick = () => { if (b.check && !b.check(bg)) return; bg.remove(); res({value:b.value, root:bg}); }; $(".actions", bg).appendChild(x); });
+    document.body.appendChild(bg); const i = $("input", bg); if (i) i.focus();
+  });
+}
+function hash(s){ let h = 0; for (const c of s.trim().toUpperCase()) h = (Math.imul(31, h) + c.charCodeAt(0)) | 0; return h >>> 0; }
+function shuffleSeeded(arr, seed){ const a = arr.map((x,i)=>i); let s = seed; for (let i=a.length-1;i>0;i--){ s = (s*9301+49297)%233280; const j = Math.floor(s/233280*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+/* =====================================================
+   Zeit
+   ===================================================== */
+function penaltyMin(){ return Object.values(S.hints).reduce((a,b)=>a+b,0)*HINT_PENALTY - (S.bonus?BONUS_REWARD:0); }
+function remainingSec(){
+  if (!S.start) return TOTAL_MIN*60;
+  const end = S.finished || Date.now();
+  return Math.round(TOTAL_MIN*60 - (end - S.start)/1000 - penaltyMin()*60);
+}
+function fmt(sec){ const neg = sec < 0; sec = Math.abs(sec); return (neg?"+":"") + String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function tick(){
+  const r = remainingSec(); const c = $("#clock");
+  c.className = "clock" + (r < 0 ? " over" : r < 300 ? " warn" : "");
+  c.innerHTML = `<small>${r < 0 ? "Überzogen" : S.finished ? "Geschafft" : "Restzeit"}</small>${fmt(r)}`;
+}
+setInterval(tick, 1000);
+
+/* =====================================================
+   Kopfzeile + Übersicht
+   ===================================================== */
+function renderTop(){
+  $("#team").innerHTML = S.team[0] ? `Team<br><b>${esc(S.team[0])} &amp; ${esc(S.team[1])}</b>` : "";
+  $("#code").innerHTML = CODEWORD.split("").map((ch,i) => `<span>${S.solved[i+1] ? ch : ""}</span>`).join("");
+  tick();
+}
+function solvedCount(){ return STATIONS.filter(s => S.solved[s.id]).length; }
+function renderHome(){
+  const n = solvedCount();
+  app.innerHTML = `
+  <section class="hero"><div class="stamp">VERTRAULICH</div>
+    <h1>Der verlorene Großauftrag</h1>
+    <p>Montag, 8:15 Uhr, Krisensitzung bei Daxer. Unser Großkunde <b>Sportwelt Allgäu GmbH</b> droht, den Rahmenvertrag zu kündigen. Herr <b>Stefan Kessler</b> (Leiter Einkauf &amp; Logistik) ist wütend – wegen 12 verspäteter Paletten Skiausrüstung und einer ganzen Serie von Mail-Pannen unseres Azubis <b>Luca Brenner</b>.</p>
+    <p>Teamleiterin Frau Sommer hat euch Lucas Postausgang gegeben. Findet heraus, was schiefgelaufen ist. Jede gelöste Station liefert einen Buchstaben für den <b>Tresor</b>. Darin liegt das Krisenbriefing für eure Rettungsmail.</p>
+    <div class="rules"><div><b>⏱ 35 Minuten</b><br>Die Uhr läuft oben rechts.</div><div><b>💡 Tipps</b><br>Jeder Tipp kostet ${HINT_PENALTY} Minuten.</div><div><b>🔁 Rollen</b><br>Nach jeder Station wechseln Tipper/in und Prüfer/in.</div><div><b>★ Bonus</b><br>Bringt ${BONUS_REWARD} Minuten zurück.</div></div>
+  </section>
+  <div class="grid">
+    ${STATIONS.map(s => `<button class="card ${S.solved[s.id]?"solved":""}" data-go="${s.id}"><span class="num">Station ${s.id}</span><h3>${esc(s.title)}</h3><p>${esc(s.teaser)}</p><span class="state">${S.solved[s.id] ? `Gelöst ${S.teacher[s.id]?"(mit Lehrerhilfe)":""}<span class="letter">${s.letter}</span>` : (S.hints[s.id] ? `${S.hints[s.id]} Tipp${S.hints[s.id]>1?"s":""} genutzt` : "Offen")}</span></button>`).join("")}
+    <button class="card bonus ${S.bonus?"solved":""}" data-go="bonus"><span class="num">Bonus ★</span><h3>${esc(BONUS.title)}</h3><p>${esc(BONUS.teaser)}</p><span class="state">${S.bonus ? "Geschafft: −2 Minuten" : "Freiwillig"}</span></button>
+    <button class="card vault" data-go="vault"><span class="num">Tresor</span><h3>${n === 6 ? "🔓 Bereit zum Öffnen" : "🔒 Verschlossen"}</h3><p>${n} von 6 Buchstaben gefunden.</p><span class="state" style="color:var(--orange-2)">${S.finished ? "Geöffnet – Briefing lesen" : "Code eingeben"}</span></button>
+  </div>
+  <p class="footer-note">Diese Seite speichert euren Spielstand nur in diesem Browser. <button class="btn ghost" id="reset">Spiel zurücksetzen</button></p>`;
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { S.view = b.dataset.go; save(); render(); window.scrollTo(0,0); });
+  $("#reset").onclick = async () => {
+    const r = await modal(`<h2>Spiel zurücksetzen?</h2><p>Alle Fortschritte und die Zeit werden gelöscht.</p>`, [{label:"Abbrechen",value:false},{label:"Zurücksetzen",value:true,cls:"orange"}]);
+    if (r.value){ S = blank(); save(); start(); }
+  };
+}
+
+/* =====================================================
+   Station: Gerüst
+   ===================================================== */
+function mailHTML(m){
+  return `<div class="mail bad"><div class="h"><span class="k">Von</span><span>${esc(m.from)}</span><span class="k">An</span><span>${esc(m.to)}</span>${m.cc?`<span class="k">CC</span><span>${esc(m.cc)}</span>`:""}<span class="k">Betreff</span><span><b>${esc(m.subject)}</b></span></div><div class="b">${esc(m.body)}</div>${m.attach?`<div class="attach">${esc(m.attach)}</div>`:""}</div>`;
+}
+function stationFrame(s, inner){
+  const used = S.hints[s.id] || 0;
+  return `<section class="station"><button class="back" id="back">← Zur Übersicht</button>
+    <h2>Station ${s.id}: ${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>
+    ${inner}
+    <div id="fb"></div>
+    <div class="hints">${s.hints.slice(0,used).map((h,i)=>`<div class="hint"><b>Tipp ${i+1}:</b> ${esc(h)}</div>`).join("")}
+    <div class="actions">${S.solved[s.id] ? "" : (used < s.hints.length ? `<button class="btn" id="hint">💡 Tipp ${used+1} anzeigen (+${HINT_PENALTY} Min.)</button>` : "")}<span style="flex:1"></span><button class="btn ghost" id="teacher">Lehrkraft-Hilfe</button></div></div>
+  </section>`;
+}
+function wireFrame(s){
+  $("#back").onclick = () => { S.view = "home"; save(); render(); };
+  const h = $("#hint"); if (h) h.onclick = async () => {
+    const r = await modal(`<h2>Tipp ${ (S.hints[s.id]||0)+1 } anzeigen?</h2><p>Das kostet euch <b>${HINT_PENALTY} Minuten</b> eurer Restzeit.</p>`, [{label:"Lieber nicht",value:false},{label:"Ja, Tipp zeigen",value:true,cls:"orange"}]);
+    if (r.value){ S.hints[s.id] = (S.hints[s.id]||0)+1; save(); render(); }
+  };
+  $("#teacher").onclick = async () => {
+    const r = await modal(`<h2>Lehrkraft-Hilfe</h2><p>Nur für die Lehrkraft: Mit dem Code wird diese Station als gelöst markiert.</p><label for="tc">Code</label><input type="password" id="tc" autocomplete="off">`, [{label:"Abbrechen",value:null},{label:"Freischalten",value:"go",cls:"primary"}]);
+    if (r.value === "go"){
+      if (hash($("#tc", r.root).value) === TEACHER_HASH){ S.teacher[s.id] = true; solve(s, true); }
+      else toast("Falscher Code.");
+    }
+  };
+}
+async function solve(s, viaTeacher){
+  S.solved[s.id] = true; save(); renderTop();
+  const n = solvedCount();
+  await modal(`<div class="big">🔓</div><h2>Station ${s.id} gelöst!</h2><p>Euer Buchstabe für den Tresor: <span class="letter" style="width:40px;height:40px;font-size:22px">${s.letter}</span></p><p>${n < 6 ? `Noch ${6-n} Station${6-n>1?"en":""}. <b>Rollenwechsel:</b> Wer getippt hat, prüft jetzt – und umgekehrt.` : "Alle sechs Buchstaben gefunden! Ab zum Tresor."}</p>`, [{label:"Zur Übersicht", cls:"primary"}]);
+  S.view = n === 6 ? "vault" : "home"; save(); render(); window.scrollTo(0,0);
+}
+function fail(msg){ $("#fb").innerHTML = `<div class="feedback bad">${msg}</div>`; }
+function stState(s){ S.st[s.id] = S.st[s.id] || {}; return S.st[s.id]; }
+
+/* =====================================================
+   Stationstypen
+   ===================================================== */
+function radioQ(name, q, opts, chosen, mark){
+  return `<div class="q"><div class="qt">${esc(q)}</div>${opts.map((o,i)=>`<label class="opt ${mark && chosen===i ? (mark(i)?"right":"wrong") : ""}"><input type="radio" name="${name}" value="${i}" ${chosen===i?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+}
+function renderStation(s){
+  const st = stState(s); let inner = "";
+  const done = !!S.solved[s.id];
+  if (s.type === "repair"){
+    inner = mailHTML(s.mail) + `<div class="task">${esc(s.task)}</div><div class="repair">` +
+      s.rows.map((r,i) => `<div class="row ${st.checked ? (st.sel?.[i]==r.ok?"right":"wrong") : ""}"><div class="orig">${esc(r.orig)}</div><select data-i="${i}"><option value="">– bitte wählen –</option>${r.opts.map((o,j)=>`<option value="${j}" ${st.sel?.[i]==j?"selected":""}>${esc(o.replace(/\n/g," · "))}</option>`).join("")}</select></div>`).join("") + `</div>`;
+  }
+  if (s.type === "mc"){
+    inner = `<div class="task">${esc(s.task)}</div>` + s.questions.map((q,i) => radioQ("q"+i, q.q, q.opts, st.sel?.[i], st.checked ? (j => j===q.ok) : null)).join("");
+  }
+  if (s.type === "cc"){
+    inner = mailHTML(s.mail) + `<div class="task">${esc(s.task)}</div><table class="ccgrid">` +
+      s.rows.map((r,i) => `<tr class="${st.checked ? (st.sel?.[i]===r.ok?"right":"wrong") : ""}"><td>${esc(r.q)}</td><td><div class="seg3">${["An","CC","BCC"].map(k=>`<button data-i="${i}" data-k="${k}" class="${st.sel?.[i]===k?"sel":""}">${k}</button>`).join("")}</div></td></tr>`).join("") + `</table>` +
+      radioQ("extra", s.extra.q, s.extra.opts, st.x, st.checked ? (j=>j===s.extra.ok) : null);
+  }
+  if (s.type === "spot"){
+    const m = s.mail; st.marks = st.marks || {};
+    const seg = (k, t, err) => { let c = "seg"; if (st.checked){ if (err && st.marks[k]) c+=" r-hit"; else if (err) c+=" r-miss"; else if (st.marks[k]) c+=" r-false"; } else if (st.marks[k]) c+=" marked"; return `<span class="${c}" data-seg="${k}">${esc(t)}</span>`; };
+    inner = `<div class="task">${esc(s.task)}</div><div class="mail"><div class="h"><span class="k">Von</span><span>${esc(m.fromTxt)}</span><span class="k">An</span><span>${m.to.map((t,i)=>seg("to"+i, t[0], !!t[1])).join("; ")}</span><span class="k">Betreff</span><span><b>${esc(m.subject)}</b></span></div><div class="b">${m.body.map((b,i)=>/^\s+$/.test(b[0]) ? b[0] : seg("b"+i, b[0], !!b[1])).join("")}</div></div>` +
+      radioQ("extra", s.extra.q, s.extra.opts, st.x, st.checked ? (j=>j===s.extra.ok) : null);
+  }
+  if (s.type === "order"){
+    if (!st.order) { st.order = shuffleSeeded(s.blocks, 7); save(); }
+    inner = mailHTML(s.mail) + `<div class="task">${esc(s.task)}</div><ol class="order">` +
+      st.order.map((bi,pos) => `<li class="${st.checked ? (bi===pos?"right":"wrong") : ""}"><span class="pos">${pos+1}</span><span class="txt">${esc(s.blocks[bi])}</span><span class="mv"><button data-up="${pos}" aria-label="nach oben" ${pos===0?"disabled":""}>▲</button><button data-down="${pos}" aria-label="nach unten" ${pos===st.order.length-1?"disabled":""}>▼</button></span></li>`).join("") + `</ol>`;
+  }
+  if (s.type === "multi"){
+    inner = mailHTML(s.mail) + `<div class="task">${esc(s.task)}</div><div class="q">` +
+      s.checks.map((c,i) => `<label class="opt ${st.checked ? (!!st.cb?.[i]===c[1] ? "right" : "wrong") : ""}"><input type="checkbox" data-cb="${i}" ${st.cb?.[i]?"checked":""}><span>${esc(c[0])}</span></label>`).join("") + `</div>` +
+      radioQ("extra", s.extra.q, s.extra.opts, st.x, st.checked ? (j=>j===s.extra.ok) : null);
+  }
+  inner += done ? `<div class="feedback ok">✔ Gelöst! Euer Buchstabe: <b>${s.letter}</b></div>` : `<div class="actions"><button class="btn primary" id="check">Prüfen</button>${st.checked?`<button class="btn" id="retry">Nochmal versuchen</button>`:""}</div>`;
+  app.innerHTML = stationFrame(s, inner);
+  wireFrame(s);
+  if (done) return;
+
+  // Eingaben merken (wer prüft, bekommt danach Markierungen; Änderung setzt Markierung zurück)
+  const changed = () => { st.checked = false; save(); };
+  app.querySelectorAll("select[data-i]").forEach(x => x.onchange = () => { st.sel = st.sel || {}; st.sel[x.dataset.i] = x.value===""?undefined:Number(x.value); changed(); render(); });
+  app.querySelectorAll('input[type=radio]').forEach(x => x.onchange = () => { if (x.name === "extra") st.x = Number(x.value); else { st.sel = st.sel || {}; st.sel[x.name.slice(1)] = Number(x.value); } changed(); render(); });
+  app.querySelectorAll(".seg3 button").forEach(b => b.onclick = () => { st.sel = st.sel || {}; st.sel[b.dataset.i] = b.dataset.k; changed(); render(); });
+  app.querySelectorAll("[data-seg]").forEach(sp => sp.onclick = () => { if (st.checked) return; st.marks[sp.dataset.seg] = !st.marks[sp.dataset.seg]; save(); render(); });
+  app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const p = +b.dataset.up; [st.order[p-1], st.order[p]] = [st.order[p], st.order[p-1]]; changed(); render(); });
+  app.querySelectorAll("[data-down]").forEach(b => b.onclick = () => { const p = +b.dataset.down; [st.order[p+1], st.order[p]] = [st.order[p], st.order[p+1]]; changed(); render(); });
+  app.querySelectorAll("[data-cb]").forEach(c => c.onchange = () => { st.cb = st.cb || {}; st.cb[c.dataset.cb] = c.checked; changed(); render(); });
+  const rt = $("#retry"); if (rt) rt.onclick = () => { st.checked = false; if (s.type === "spot") st.marks = {}; save(); render(); };
+  $("#check").onclick = () => check(s, st);
+}
+function check(s, st){
+  let ok = false, msg = "";
+  if (s.type === "repair"){
+    const answered = s.rows.every((r,i) => st.sel?.[i] !== undefined);
+    if (!answered) return fail("Wählt zuerst für jede Stelle eine Formulierung aus.");
+    const right = s.rows.filter((r,i) => st.sel[i] === r.ok).length; ok = right === s.rows.length;
+    msg = `${right} von ${s.rows.length} Stellen sind richtig repariert. Die roten Stellen passen noch nicht.`;
+  }
+  if (s.type === "mc"){
+    if (s.questions.some((q,i) => st.sel?.[i] === undefined)) return fail("Beantwortet zuerst alle Fragen.");
+    const right = s.questions.filter((q,i) => st.sel[i] === q.ok).length; ok = right === s.questions.length;
+    msg = `${right} von ${s.questions.length} richtig. Schaut euch die roten Antworten nochmal an.`;
+  }
+  if (s.type === "cc"){
+    if (s.rows.some((r,i) => !st.sel?.[i]) || st.x === undefined) return fail("Wählt für jede Situation An, CC oder BCC – und beantwortet die Frage darunter.");
+    const right = s.rows.filter((r,i) => st.sel[i] === r.ok).length; ok = right === s.rows.length && st.x === s.extra.ok;
+    msg = `${right} von ${s.rows.length} Zuordnungen richtig${st.x === s.extra.ok ? "" : ", und die Frage unten stimmt noch nicht"}.`;
+  }
+  if (s.type === "spot"){
+    const errs = [...s.mail.to.map((t,i)=>["to"+i,t[1]]), ...s.mail.body.map((b,i)=>["b"+i,b[1]])].filter(x => x[1]);
+    const hit = errs.filter(e => st.marks[e[0]]).length;
+    const errKeys = new Set(errs.map(e=>e[0])); const fals = Object.keys(st.marks).filter(k => st.marks[k] && !errKeys.has(k)).length;
+    if (st.x === undefined) return fail("Beantwortet auch die Frage unter der Mail.");
+    ok = hit === errs.length && fals === 0 && st.x === s.extra.ok;
+    msg = `${hit} von ${errs.length} Fehlerstellen gefunden${fals ? `, ${fals} Fehlalarm${fals>1?"e":""} (rot)` : ""}${st.x === s.extra.ok ? "" : ", und die Frage unten stimmt noch nicht"}.` + (ok ? "" : " Gestrichelt = übersehen.");
+    if (ok) msg = errs.map(e => "• " + e[1]).join("<br>");
+  }
+  if (s.type === "order"){
+    const right = st.order.filter((bi,pos) => bi === pos).length; ok = right === s.blocks.length;
+    msg = `${right} von ${s.blocks.length} Bausteinen stehen schon an der richtigen Stelle (grün).`;
+  }
+  if (s.type === "multi"){
+    if (st.x === undefined) return fail("Beantwortet auch Teil B.");
+    const cbOk = s.checks.every((c,i) => !!st.cb?.[i] === c[1]); ok = cbOk && st.x === s.extra.ok;
+    msg = `${cbOk ? "Teil A stimmt." : "Teil A stimmt noch nicht – prüft die roten Kästchen (zu viel oder zu wenig angekreuzt)."} ${st.x === s.extra.ok ? "Teil B stimmt." : "Teil B stimmt noch nicht."}`;
+  }
+  st.checked = true; save();
+  if (ok){
+    render();
+    $("#fb").innerHTML = s.type === "spot" ? `<div class="feedback ok">${msg}</div>` : "";
+    setTimeout(() => solve(s, false), s.type === "spot" ? 1600 : 300);
+  } else { render(); fail(msg); }
+}
+
+/* =====================================================
+   Bonus
+   ===================================================== */
+function renderBonus(){
+  const st = S.st.bonus = S.st.bonus || {};
+  app.innerHTML = `<section class="station"><button class="back" id="back">← Zur Übersicht</button>
+    <h2>Bonus ★ ${esc(BONUS.title)}</h2><p class="lead">Freiwillig. Wenn ihr alle fünf Fragen richtig habt, bekommt ihr <b>${BONUS_REWARD} Minuten</b> zurück. Ihr könnt es so oft versuchen, wie ihr wollt.</p>
+    ${BONUS.questions.map((q,i) => radioQ("q"+i, q.q, q.opts, st.sel?.[i], st.checked ? (j=>j===q.ok) : null)).join("")}
+    ${S.bonus ? `<div class="feedback ok">✔ Geschafft – ${BONUS_REWARD} Minuten gutgeschrieben.</div>` : `<div class="actions"><button class="btn primary" id="check">Prüfen</button></div><div id="fb"></div>`}
+  </section>`;
+  $("#back").onclick = () => { S.view = "home"; save(); render(); };
+  if (S.bonus) return;
+  app.querySelectorAll('input[type=radio]').forEach(x => x.onchange = () => { st.sel = st.sel || {}; st.sel[x.name.slice(1)] = Number(x.value); st.checked = false; save(); render(); });
+  $("#check").onclick = () => {
+    if (BONUS.questions.some((q,i) => st.sel?.[i] === undefined)) return fail("Beantwortet zuerst alle Fragen.");
+    const right = BONUS.questions.filter((q,i) => st.sel[i] === q.ok).length; st.checked = true;
+    if (right === BONUS.questions.length){ S.bonus = true; save(); render(); toast(`Bonus geschafft: +${BONUS_REWARD} Minuten!`); }
+    else { save(); render(); fail(`${right} von ${BONUS.questions.length} richtig.`); }
+  };
+}
+
+/* =====================================================
+   Tresor + Krisenbriefing
+   ===================================================== */
+function briefingHTML(){
+  const used = Math.round((S.finished - S.start)/1000);
+  const pen = penaltyMin();
+  return `<div class="brief">
+    <h2 style="margin:0 0 4px">📁 Krisenbriefing von Frau Sommer</h2>
+    <p style="margin:0;color:var(--ink-2)">Gebraucht: <b>${fmt(used)}</b> Minuten${pen>0?` · Tipps: +${pen} Min.`:pen<0?` · Bonus: ${pen} Min.`:""}${Object.keys(S.teacher).length?` · ${Object.keys(S.teacher).length}× Lehrerhilfe`:""}</p>
+    <h3>Was passiert ist</h3>
+    <ul><li>12 Paletten Skiausrüstung (Auftrag 55-1832) für die Sportwelt Allgäu wurden in Kempten versehentlich nach <b>Kassel</b> verladen. Inzwischen sind sie gefunden.</li>
+    <li>Luca hat Herrn Kessler unhöflich geantwortet, ihm einen falschen Liefertermin („morgen“) versprochen, ihn über „Allen antworten“ als nervig bezeichnet, seine Adresse im offenen CC an Konkurrenten verteilt und ihm die Preisliste eines anderen Kunden geschickt.</li></ul>
+    <h3>Das dürft ihr Herrn Kessler anbieten</h3>
+    <ul class="yes"><li>Expresszustellung der 12 Paletten <b>ohne Aufpreis</b>, voraussichtlich Donnerstag (nicht garantiert!)</li>
+    <li>Gutschrift von <b>höchstens 5 %</b> auf die Dezember-Rechnung</li>
+    <li>Ein persönliches Gespräch mit Niederlassungsleiter Herrn Dr. Albrecht</li>
+    <li>Eine feste Ansprechpartnerin: Frau Sommer, Tel. 0831 5520-200</li>
+    <li>Interne Maßnahmen: Schulung „E-Mail-Regeln“ für alle Azubis, Kundenmails von Azubis nur noch nach dem Vier-Augen-Prinzip</li></ul>
+    <h3>Das dürft ihr NICHT</h3>
+    <ul class="no"><li>Schadensersatz oder eine Vertragsstrafe zusagen</li><li>mehr als 5 % Gutschrift versprechen</li><li>einen festen, garantierten Liefertermin nennen</li><li>Luca die Schuld zuschieben oder schlecht über ihn schreiben – ihr schreibt für die Firma Daxer</li></ul>
+    <h3>Euer Auftrag: die Rettungsmail</h3>
+    <p>Schreibt zu zweit eine E-Mail an <b>Herrn Stefan Kessler</b> &lt;s.kessler@sportwelt-allgaeu.de&gt;. Ziel: Er kündigt den Rahmenvertrag nicht. Schickt die Mail in mebis an den KI-Chat <b>„Herr Kessler (Endboss)“</b> – er antwortet euch. Gebt eure beste Mail anschließend in mebis ab.</p>
+  </div>`;
+}
+function renderVault(){
+  const n = solvedCount();
+  app.innerHTML = `<section class="vault-box"><button class="back btn ghost" id="back" style="color:#c9d6dc;padding:0">← Zur Übersicht</button>
+    <h2 style="margin:10px 0 6px">${S.finished ? "🔓" : "🔒"} Der Tresor</h2>
+    ${S.finished ? `<p>Der Tresor ist offen.</p>` : n < 6 ? `<p>Ihr habt erst ${n} von 6 Buchstaben. Löst zuerst alle Stationen.</p>` : `<p>Ihr habt alle Buchstaben – aber in welcher Reihenfolge? Gebt das Lösungswort ein.</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px"><input id="cw" maxlength="6" autocomplete="off" aria-label="Lösungswort"><button class="btn orange" id="open">Öffnen</button></div><div id="fb"></div>`}
+    ${S.finished ? briefingHTML() : ""}
+  </section>`;
+  $("#back").onclick = () => { S.view = "home"; save(); render(); };
+  const o = $("#open"); if (o) {
+    const go = async () => {
+      if ($("#cw").value.trim().toUpperCase() === CODEWORD){ S.finished = Date.now(); save(); render(); await modal(`<div class="big">🎉</div><h2>Tresor geöffnet!</h2><p>Lest das Krisenbriefing gründlich – ihr braucht jede Information für eure Rettungsmail an Herrn Kessler.</p>`, [{label:"Briefing lesen", cls:"primary"}]); }
+      else fail("Das ist nicht das Lösungswort. Tipp: Die Buchstaben stehen oben rechts in der richtigen Reihenfolge – es ist ein Wort, das Luca noch werden muss.");
+    };
+    o.onclick = go; $("#cw").onkeydown = e => { if (e.key === "Enter") go(); };
+  }
+}
+
+/* =====================================================
+   Start
+   ===================================================== */
+function render(){
+  renderTop();
+  if (S.view === "home") return renderHome();
+  if (S.view === "bonus") return renderBonus();
+  if (S.view === "vault") return renderVault();
+  const s = STATIONS.find(x => String(x.id) === String(S.view));
+  if (s) return renderStation(s);
+  S.view = "home"; renderHome();
+}
+async function start(){
+  render();
+  if (S.start) return;
+  await modal(`<div class="big">🚨</div><h2>Krisenteam bilden</h2><p>Ihr arbeitet zu zweit an einem Gerät. Eine Person tippt und klickt, die andere liest mit und prüft. Nach jeder Station wechselt ihr.</p><p>Sobald ihr startet, laufen <b>35 Minuten</b>.</p>
+    <label for="n1">Name Person 1</label><input type="text" id="n1" autocomplete="off"><label for="n2">Name Person 2</label><input type="text" id="n2" autocomplete="off">`,
+    [{label:"Start – die Uhr läuft!", cls:"orange", check: bg => { const a = $("#n1",bg).value.trim(), b = $("#n2",bg).value.trim(); if (!a || !b){ toast("Bitte beide Namen eintragen."); return false; } S.team = [a,b]; S.start = Date.now(); save(); return true; }}]);
+  render();
+}
+start();
 </script>
 </body>
 </html>
